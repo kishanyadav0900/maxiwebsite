@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trial Reel Correlation Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Trial reel insights</p>
+          <h1>Trial Views vs Views After Live</h1>
+        </div>
+        <div class="source-pill">
+          <span class="status-dot"></span>
+          <span id="dataStatus">Loading sheet</span>
+        </div>
+      </header>
+
+      <section class="metric-grid" aria-label="Summary metrics">
+        <article class="metric">
+          <span class="metric-label">Reels compared</span>
+          <strong id="metricCount">0</strong>
+        </article>
+        <article class="metric">
+          <span class="metric-label">Correlation</span>
+          <strong id="metricCorrelation">0.00</strong>
+        </article>
+        <article class="metric">
+          <span class="metric-label">Best after live</span>
+          <strong id="metricBestLive">0</strong>
+        </article>
+        <article class="metric">
+          <span class="metric-label">Median lift</span>
+          <strong id="metricLift">0x</strong>
+        </article>
+      </section>
+
+      <section class="controls-band" aria-label="Dashboard controls">
+        <label class="field">
+          <span>Batch</span>
+          <select id="batchFilter"></select>
+        </label>
+        <label class="field search-field">
+          <span>Search</span>
+          <input id="searchInput" type="search" placeholder="Hook, batch, URL" />
+        </label>
+        <div class="segmented" role="group" aria-label="Axis scale">
+          <button class="segment" data-scale="linear" type="button">Linear</button>
+          <button class="segment is-active" data-scale="log" type="button">Log</button>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <article class="chart-panel">
+          <div class="chart-head">
+            <div>
+              <h2>Correlation Map</h2>
+              <p id="chartSubtitle">Each point is one reel with both trial and after-live views.</p>
+            </div>
+            <div class="legend" aria-label="Chart legend">
+              <span><i class="legend-dot"></i> Reel</span>
+              <span><i class="legend-line"></i> Connected by trial views</span>
+              <span><i class="legend-trend"></i> Trend</span>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <svg id="scatterChart" role="img" aria-labelledby="chartTitle chartDesc">
+              <title id="chartTitle">Trial views against after-live views</title>
+              <desc id="chartDesc">Scatter plot with trial views on the x-axis and views after live on the y-axis.</desc>
+            </svg>
+            <div id="tooltip" class="tooltip" hidden></div>
+          </div>
+        </article>
+
+        <aside class="detail-panel" aria-label="Selected reel details">
+          <div class="detail-top">
+            <p class="eyebrow">Selected reel</p>
+            <h2 id="detailTitle">Loading</h2>
+          </div>
+          <dl class="detail-stats">
+            <div>
+              <dt>Trial views</dt>
+              <dd id="detailTrial">0</dd>
+            </div>
+            <div>
+              <dt>After live</dt>
+              <dd id="detailLive">0</dd>
+            </div>
+            <div>
+              <dt>Lift</dt>
+              <dd id="detailLift">0x</dd>
+            </div>
+            <div>
+              <dt>Post time</dt>
+              <dd id="detailTime">-</dd>
+            </div>
+          </dl>
+          <div class="detail-copy">
+            <h3>Text hook</h3>
+            <p id="detailTextHook">-</p>
+          </div>
+          <div class="detail-copy">
+            <h3>Script hook</h3>
+            <p id="detailScriptHook">-</p>
+          </div>
+          <div class="detail-actions">
+            <a id="detailUrl" class="link-button" href="#" target="_blank" rel="noreferrer">Open reel</a>
+          </div>
+        </aside>
+      </section>
+
+      <section class="table-panel" aria-label="Reel rows">
+        <div class="table-head">
+          <h2>Reel Detail Rows</h2>
+          <span id="rowCount">0 rows</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Batch</th>
+                <th>Post time</th>
+                <th>Trial views</th>
+                <th>After live</th>
+                <th>Lift</th>
+                <th>Likes</th>
+                <th>Comments</th>
+                <th>Shares</th>
+                <th>Saves</th>
+                <th>Text hook</th>
+              </tr>
+            </thead>
+            <tbody id="rowsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="trial-reels-data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
